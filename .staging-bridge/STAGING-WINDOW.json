@@ -1,0 +1,63 @@
+{
+  "churn_commits": 30,
+  "commits_touching_path": 37,
+  "excluded": [
+    {
+      "reason": "merge",
+      "sha": "9308e13ca6c9"
+    },
+    {
+      "reason": "merge",
+      "sha": "7112cf659a39"
+    },
+    {
+      "reason": "shallow-boundary",
+      "sha": "50a3e5958f25"
+    },
+    {
+      "reason": "shallow-boundary",
+      "sha": "80237bacf178"
+    },
+    {
+      "reason": "merge",
+      "sha": "4f6f0ad4a332"
+    },
+    {
+      "reason": "shallow-boundary",
+      "sha": "16a4afe366a2"
+    },
+    {
+      "reason": "shallow-boundary",
+      "sha": "8ebbaf8835c6"
+    }
+  ],
+  "file_touches": 54,
+  "first_committer": "2026-11-20T07:22:41+00:00",
+  "fork_reroot_tip": "f286d3f36720e956b0d606f43181d540b5dca2e2",
+  "honesty": "rows are pve1-side measurements from the depth-50 shallow window (merge/shallow-boundary commits EXCLUDED: their first-parent diff is the entire subtree); the runner re-derives every distribution number from these committed rows and from its own checkout, never from asserts",
+  "inventory_driver_count": 10,
+  "inventory_drivers": [
+    "axis-fifo",
+    "fbtft",
+    "greybus",
+    "iio",
+    "media",
+    "most",
+    "nvec",
+    "octeon",
+    "sm750fb",
+    "vc04_services"
+  ],
+  "last_committer": "2026-12-17T08:09:44+00:00",
+  "pathspec": "drivers/staging",
+  "pins": {
+    "churn_commits": 30,
+    "driver_count": 10,
+    "file_touches": 54
+  },
+  "rows_bytes": 7316,
+  "rows_sha256_12": "7356908f2211",
+  "upstream_head": "ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7",
+  "upstream_tree": "37931e206edc0b476954c1d2440bd58cac506c1e",
+  "window": "depth-50 shallow fetch of kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git staging-next (5913 commits reachable)"
+}
