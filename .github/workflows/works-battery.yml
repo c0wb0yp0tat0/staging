@@ -60,13 +60,22 @@ jobs:
           python3 --version
           git --version
           echo "HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || echo pre-checkout)"
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
+      - name: OUR staging fork checkout (depth 1, blobless + sparse)
+        shell: bash
+        run: |
+          set -e
+          rm -rf staging-tree
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/c0wb0yp0tat0/staging.git staging-tree
+          cd staging-tree
+          git sparse-checkout set drivers/staging .github/workflows .staging-bridge
+          echo "CHECKOUT_HEAD=$(git rev-parse HEAD)"
+          echo "CHECKOUT_TREE=$(git rev-parse HEAD^{tree})"
+          du -sh .
       - name: provision the pinned 3-pin payload + battery instrument (embedded)
         shell: bash
         run: |
           set -e
+          cd staging-tree
           rm -rf .works-battery
           mkdir -p .works-battery/seam
           cat > .works-battery/staging_bridge_battery_py.b64 <<'B64EOF_STAGING_BRIDGE_BATTERY_PY'
@@ -92,4 +101,5 @@ jobs:
       - name: battery (probe8 3-pin + I1-I5 + WORKING staging job + 7-key receipt)
         shell: bash
         run: |
-          python3 .works-battery/staging_bridge_battery.py --label "${{ inputs.label }}" --payload .works-battery --tree "$GITHUB_WORKSPACE" --churn .staging-bridge/STAGING-CHURN-ROWS.jsonl --workflow .github/workflows/works-battery.yml
+          cd staging-tree
+          python3 .works-battery/staging_bridge_battery.py --label "${{ inputs.label }}" --payload .works-battery --tree . --churn .staging-bridge/STAGING-CHURN-ROWS.jsonl --workflow .github/workflows/works-battery.yml
